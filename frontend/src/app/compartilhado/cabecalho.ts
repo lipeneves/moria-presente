@@ -70,6 +70,20 @@ import { PainelAcessibilidade } from './painel-acessibilidade';
       display: flex;
       justify-content: flex-end;
     }
+    /* No computador há espaço: ações e acessibilidade na mesma linha do título. */
+    @media (min-width: 48em) {
+      .cabecalho {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .linha {
+        flex: 1;
+      }
+      .acessibilidade {
+        margin-top: 0;
+      }
+    }
   `,
 })
 export class Cabecalho {

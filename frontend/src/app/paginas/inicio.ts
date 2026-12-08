@@ -95,7 +95,7 @@ import { IconeAtividade } from '../compartilhado/icone-atividade';
     @media (min-width: 48em) {
       .lista {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
       }
     }
     .atividade {
