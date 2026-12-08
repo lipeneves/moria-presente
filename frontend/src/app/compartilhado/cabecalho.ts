@@ -33,6 +33,7 @@ import { PainelAcessibilidade } from './painel-acessibilidade';
       background: var(--cor-primaria);
       color: var(--cor-sobre-primaria);
       padding: 0.875rem 1rem 0.75rem;
+      padding-inline: max(1rem, calc((100% - var(--largura-conteudo)) / 2));
       border-bottom: var(--espessura-borda) solid var(--cor-borda);
     }
     .linha {

@@ -122,6 +122,12 @@ const SIMBOLO: Record<StatusPresenca | 'nao-marcado', string> = {
       flex-direction: column;
       gap: 0.75rem;
     }
+    @media (min-width: 48em) {
+      .lista {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+      }
+    }
     .crianca {
       width: 100%;
       min-height: 4.25rem;
@@ -165,6 +171,7 @@ const SIMBOLO: Record<StatusPresenca | 'nao-marcado', string> = {
       position: sticky;
       bottom: 0;
       padding: 0.75rem 1rem 1rem;
+      padding-inline: max(1rem, calc((100% - var(--largura-conteudo)) / 2));
       background: var(--cor-superficie);
       border-top: var(--espessura-borda) solid var(--cor-borda);
     }

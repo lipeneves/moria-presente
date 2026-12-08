@@ -92,6 +92,12 @@ import { IconeAtividade } from '../compartilhado/icone-atividade';
       flex-direction: column;
       gap: 0.875rem;
     }
+    @media (min-width: 48em) {
+      .lista {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+      }
+    }
     .atividade {
       display: flex;
       align-items: center;
