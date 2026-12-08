@@ -1,0 +1,31 @@
+# Blueprint do Render: API do Moriá Presente (backend/).
+# O banco é o Neon (PostgreSQL); as migrações rodam com `prisma migrate deploy` antes de iniciar.
+services:
+  - type: web
+    name: moria-presente-api
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: backend
+    branch: main
+    buildCommand: npm ci && npx prisma generate
+    startCommand: npx prisma migrate deploy && npm start
+    healthCheckPath: /saude
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # String de conexão do Neon (com pooler). Preenchida no painel, nunca no repositório.
+      - key: DATABASE_URL
+        sync: false
+      # Conexão direta do Neon (sem pooler), usada pelo prisma migrate.
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      # Domínio do Cloudflare Pages (o PWA chama a API pelo proxy /api do Pages).
+      - key: CORS_ORIGIN
+        sync: false
+      # O Render tem um proxy reverso na frente da API.
+      - key: TRUST_PROXY
+        value: "1"
